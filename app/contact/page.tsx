@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import type { Metadata } from "next";
-import { Eyebrow } from "@/components/ui";
-import { SITE, PARTNERS } from "@/lib/data";
+import ContactForm from "@/components/sections/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  return <ContactForm />;
+}
   const [form, setForm] = useState({
     name: "",
     email: "",
