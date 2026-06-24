@@ -11,9 +11,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const article = INSIGHTS.find((i) => i.id === params.id);
+  const { id } = await params;
+  const article = INSIGHTS.find((i) => i.id === id);
   if (!article) return {};
   return {
     title: article.title,
@@ -104,12 +105,13 @@ const ARTICLE_BODY: Record<string, string[]> = {
   ],
 };
 
-export default function InsightArticlePage({
+export default async function InsightArticlePage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const article = INSIGHTS.find((i) => i.id === params.id);
+  const { id } = await params;
+  const article = INSIGHTS.find((i) => i.id === id);
   if (!article) notFound();
 
   const body = ARTICLE_BODY[article.id] ?? [article.excerpt];
